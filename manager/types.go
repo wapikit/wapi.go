@@ -328,9 +328,15 @@ type BusinessUsernameUpdateValue struct {
 		DisplayPhoneNumber string `json:"display_phone_number,omitempty"`
 		PhoneNumberId      string `json:"phone_number_id,omitempty"`
 	} `json:"metadata,omitempty"`
-	Username         string `json:"username,omitempty"`
-	PreviousUsername string `json:"previous_username,omitempty"`
-	Event            string `json:"event,omitempty"`
+	DisplayPhoneNumber string `json:"display_phone_number,omitempty"`
+	Username           string `json:"username,omitempty"`
+	PreviousUsername   string `json:"previous_username,omitempty"`
+	Event              string `json:"event,omitempty"`
+	// Status is "approved", "reserved" or "deleted". Username is omitted when
+	// the status is "deleted".
+	Status string `json:"status,omitempty"`
+	// Context is "revoked" or empty.
+	Context string `json:"context,omitempty"`
 }
 
 type TemplateMessageStatusUpdateEventEnum string
