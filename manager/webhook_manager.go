@@ -1122,13 +1122,17 @@ func (wh *WebhookManager) handleUserIdUpdateSubscriptionEvents(baseEvent events.
 }
 
 func (wh *WebhookManager) handleBusinessUsernameUpdateSubscriptionEvents(baseEvent events.BaseBusinessAccountEvent, value BusinessUsernameUpdateValue) {
-	_ = wh.EventManager.Publish(events.BusinessUsernameUpdateEventType, events.NewBusinessUsernameUpdateEvent(
+	ev := events.NewBusinessUsernameUpdateEvent(
 		&baseEvent,
 		value.Metadata.PhoneNumberId,
 		value.Username,
 		value.PreviousUsername,
 		value.Event,
-	))
+	)
+	ev.DisplayPhoneNumber = value.DisplayPhoneNumber
+	ev.Status = value.Status
+	ev.Context = value.Context
+	_ = wh.EventManager.Publish(events.BusinessUsernameUpdateEventType, ev)
 }
 
 // buildPricingInfo converts the internal Pricing struct (parsed from

@@ -309,7 +309,7 @@ products, err := client.Business.Catalog.GetAllCatalogProducts("<CATALOG_ID>")
 
 Also available:
 
-- **Phone numbers:** `Create`, `RequestVerificationCode`, `VerifyCode`, QR codes (`GenerateQrCode`, `GetAllQrCodes`, `GetQrCodeById`, `UpdateQrCode`, `DeleteQrCode`) and usernames (`GetUsername`, `SetUsername`, `DeleteUsername`).
+- **Phone numbers:** `Create`, `RequestVerificationCode`, `VerifyCode`, QR codes (`GenerateQrCode`, `GetAllQrCodes`, `GetQrCodeById`, `UpdateQrCode`, `DeleteQrCode`) and usernames (`GetUsername`, `SetUsername`, `DeleteUsername`, `GetUsernameSuggestions`).
 - **Templates:** `Create`, `Update`, `Delete` (by ID), `DeleteByName` and `MigrateFromOtherBusinessAccount`.
 - **Analytics:** `client.Business.FetchAnalytics` (sent and delivered counts) and `client.Business.FetchConversationAnalytics` (conversation counts and cost). `ConversationAnalytics` still works but is deprecated because it rounds cost to a whole number.
 - **Registration:** `messaging.Register(pin)` and `messaging.Deregister()` register a phone number with the Cloud API and remove it again.
